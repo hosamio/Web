@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOSAM - Premium Knowledge, AI Tools, Trends & Quizzes</title>
+
+    <!-- Meta tags for SEO Simulation -->
+    <meta name="description" id="meta-description"
+        content="HOSAM is an organic traffic monster offering simple definitions, smart AI web tools, viral quizzes, and evergreen trend summaries. Designed by HOSAM.">
+    <meta name="keywords"
+        content="HOSAM, AI tools, web utilities, trending guides, SEO articles, social media generators, username generator, paraphraser, online quizzes">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',     /* Soft Lavender/Violet Light Background */
+                            100: '#ede9fe',    /* Light Purple Accent */
+                            500: '#a78bfa',    /* Premium Light Purple */
+                            600: '#8b5cf6',    /* Core Violet Accent */
+                            700: '#7c3aed',    /* Rich Violet */
+                            900: '#4c1d95',    /* Deep Indigo-Purple */
+                            950: '#2e1065',    /* Deepest Velvet Forest Purple */
+                        },
+                        darkAccent: '#090514',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Premium custom scrollbar to match HOSAM design */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #090514;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a78bfa;
+        }
+
+        /* Custom spinner and animations */
+        @keyframes fade-out {
+            from {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .preloader-hidden {
+            animation: fade-out 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-[#fafafa] text-slate-900 flex flex-col min-h-screen relative">
+
+    <!-- INITIAL PREMIUM LOADING SCREEN -->
+    <div id="bt-preloader"
+        class="fixed inset-0 bg-slate-950 z-50 flex flex-col items-center justify-center text-white transition-all">
+        <div class="flex flex-col items-center gap-4">
+            <div class="bg-violet-900/40 text-brand-500 p-4 rounded-2xl border border-violet-500/30 animate-bounce">
+                <i data-lucide="tree-pine" class="w-12 h-12"></i>
+            </div>
+            <div class="text-center">
+                <h2 class="text-xl font-black tracking-widest text-white">HOSAM</h2>
+                <p class="text-xs text-brand-500 font-bold tracking-widest mt-1">INITIALIZING PLATFORM</p>
+            </div>
+            <div class="w-32 bg-slate-800 h-1 rounded-full overflow-hidden mt-2">
+                <div class="bg-brand-500 h-full w-2/3 rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST / NOTIFICATION COMPONENT -->
+    <div id="custom-toast"
+        class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div
+            class="bg-slate-900 text-white border border-violet-900/60 rounded-2xl px-5 py-4 shadow-2xl flex items-center gap-3 max-w-sm">
+            <div class="bg-brand-500/10 text-brand-400 p-2 rounded-xl">
+                <i data-lucide="bell" id="toast-icon" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">HOSAM Notification</h4>
+                <p class="text-sm text-slate-200 font-medium mt-0.5" id="toast-msg">Success Message here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JSON-LD Dynamic Schema Placement -->
+    <script type="application/ld+json" id="seo-schema">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "HOSAM",
+      "url": "https://hosam.example.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hosam.example.com/#search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- HEADER / NAVIGATION -->
+    <header
+        class="sticky top-0 z-40 bg-slate-950 border-b border-violet-900/40 shadow-xl backdrop-blur-md bg-opacity-95 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Brand (Adjusted Dimensions & Spacing) -->
+                <div class="flex items-center gap-3 cursor-pointer select-none" onclick="navigateTo('home')">
+                    <div
+                        class="w-10 h-10 bg-violet-900/50 text-brand-500 rounded-xl flex items-center justify-center border border-violet-500/30 flex-shrink-0 transition-all hover:bg-violet-900/80">
+                        <i data-lucide="tree-pine" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span
+                            class="text-base font-black tracking-wider bg-gradient-to-r from-white via-violet-100 to-brand-500 bg-clip-text text-transparent leading-none">
+                            HOSAM
+                        </span>
+                        <span class="text-[8px] text-brand-500 font-bold tracking-widest leading-none mt-1">HOSAM
+                            NETWORK</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex space-x-1 items-center" id="desktop-nav-menu">
+                    <button onclick="navigateTo('home')" id="nav-btn-home"
+                        class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-violet-950/50 transition">Home</button>
+                    <button onclick="navigateTo('knowledge')" id="nav-btn-knowledge"
+                        class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-violet-950/50 transition">Knowledge
+                        Base</button>
+                    <button onclick="navigateTo('tools')" id="nav-btn-tools"
+                        class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-violet-950/50 transition">AI
+                        Tools</button>
+                    <button onclick="navigateTo('trends')" id="nav-btn-trends"
+                        class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-violet-950/50 transition">Trends</button>
+                    <button onclick="navigateTo('quizzes')" id="nav-btn-quizzes"
+                        class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-violet-950/50 transition">Quizzes</button>
+                    <button onclick="navigateTo('sitemap')" id="nav-btn-sitemap"
+                        class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-brand-500 hover:text-white hover:bg-violet-950/50 transition flex items-center gap-1">
+                        <i data-lucide="sitemap" class="w-4 h-4"></i> Sitemap
+                    </button>
+                </nav>
+
+                <!-- Search Actions & Mobile Trigger -->
+                <div class="flex items-center gap-3">
+                    <div class="relative hidden sm:block text-slate-900">
+                        <input type="text" id="global-search-input" placeholder="Search guides & tools..."
+                            class="w-48 lg:w-64 pl-9 pr-4 py-1.5 bg-slate-900 border border-violet-900/60 focus:border-brand-500 text-white text-sm rounded-full outline-none transition-all"
+                            onkeydown="if(event.key === 'Enter') executeSearch(this.value)">
+                        <i data-lucide="search" class="w-4 h-4 text-brand-500 absolute left-3 top-2.5"></i>
+                    </div>
+                    <button onclick="toggleMobileMenu()"
+                        class="md:hidden p-2 text-slate-300 hover:text-white rounded-lg focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-violet-900 bg-slate-950 px-4 py-2 space-y-1">
+            <div class="py-2 text-slate-900">
+                <input type="text" id="mobile-search-input" placeholder="Search guides & tools..."
+                    class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-violet-900 text-white text-sm rounded-lg outline-none"
+                    onkeydown="if(event.key === 'Enter') { executeSearch(this.value); toggleMobileMenu(); }">
+            </div>
+            <button onclick="navigateTo('home'); toggleMobileMenu();"
+                class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:bg-violet-950">Home</button>
+            <button onclick="navigateTo('knowledge'); toggleMobileMenu();"
+                class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:bg-violet-950">Knowledge
+                Base</button>
+            <button onclick="navigateTo('tools'); toggleMobileMenu();"
+                class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:bg-violet-950">AI
+                Tools</button>
+            <button onclick="navigateTo('trends'); toggleMobileMenu();"
+                class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:bg-violet-950">Trends</button>
+            <button onclick="navigateTo('quizzes'); toggleMobileMenu();"
+                class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-slate-300 hover:bg-violet-950">Quizzes</button>
+            <button onclick="navigateTo('sitemap'); toggleMobileMenu();"
+                class="block w-full text-left px-3 py-2 rounded-md text-base font-semibold text-brand-500 hover:bg-violet-950">Sitemap</button>
+        </div>
+    </header>
+
+    <!-- MAIN PLATFORM CONTENT WRAPPER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==================== PAGE 1: HOMEPAGE ==================== -->
+        <section id="page-home" class="space-y-12 animate-fade-in">
+
+            <!-- Hero Search and Branding Header -->
+            <div
+                class="bg-gradient-to-br from-slate-950 via-violet-950 to-slate-900 rounded-3xl text-white py-14 px-6 sm:px-12 text-center relative overflow-hidden shadow-2xl border border-violet-900/40">
+                <div class="absolute -right-24 -top-24 w-96 h-96 bg-brand-500 rounded-full blur-[130px] opacity-15">
+                </div>
+                <div class="absolute -left-24 -bottom-24 w-96 h-96 bg-brand-600 rounded-full blur-[130px] opacity-10">
+                </div>
+
+                <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20 uppercase tracking-wider">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> HOSAM Network Intelligent Platform
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                        Instant Insights, Intelligent <span
+                            class="bg-gradient-to-r from-brand-500 to-indigo-300 bg-clip-text text-transparent">AI Web
+                            Tools</span> & Slang Guides
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
+                        Say goodbye to useless searches. Access straightforward, high-value guides, browser-native
+                        developer tools, and engaging tests engineered by **HOSAM**.
+                    </p>
+
+                    <!-- Main Platform Search Terminal -->
+                    <div
+                        class="bg-white/5 p-1.5 rounded-2xl backdrop-blur-md border border-white/10 flex flex-col sm:flex-row items-stretch gap-2 shadow-2xl max-w-xl mx-auto">
+                        <div class="flex-grow flex items-center px-3 gap-2">
+                            <i data-lucide="search" class="w-5 h-5 text-brand-500"></i>
+                            <input type="text" id="hero-search-input"
+                                placeholder="Search 10+ guides, username makers, biogen, cloud tips..."
+                                class="bg-transparent border-0 ring-0 outline-none w-full text-white placeholder-slate-400 text-sm sm:text-base">
+                        </div>
+                        <button onclick="executeSearch(document.getElementById('hero-search-input').value)"
+                            class="bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all duration-150 flex items-center justify-center gap-2 shadow-lg shadow-violet-950">
+                            <span>Search HOSAM</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Hot Topics Strip -->
+            <div>
+                <div class="flex justify-between items-center mb-6">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-ping"></span>
+                        <h2 class="text-xl font-bold text-slate-900 tracking-tight">Active Online Trends</h2>
+                    </div>
+                    <button onclick="navigateTo('trends')"
+                        class="text-sm font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1">
+                        View All <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="trending-quick-grid">
+                    <!-- Dynamic entries -->
+                </div>
+            </div>
+
+            <!-- Main Portal Split Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Desktop Navigation Sidebar -->
+                <div class="lg:col-span-3 hidden lg:block space-y-6">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Explore Channels</h3>
+                        <ul class="space-y-1">
+                            <li>
+                                <button onclick="navigateTo('knowledge')"
+                                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition">
+                                    <span class="flex items-center gap-2.5 text-sm font-semibold">
+                                        <i data-lucide="book-open" class="w-4.5 h-4.5 text-brand-500"></i> Knowledge Hub
+                                    </span>
+                                    <span
+                                        class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">10+</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="navigateTo('tools')"
+                                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition">
+                                    <span class="flex items-center gap-2.5 text-sm font-semibold">
+                                        <i data-lucide="cpu" class="w-4.5 h-4.5 text-purple-500"></i> AI Tools Room
+                                    </span>
+                                    <span
+                                        class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">5+</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="navigateTo('trends')"
+                                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition">
+                                    <span class="flex items-center gap-2.5 text-sm font-semibold">
+                                        <i data-lucide="trending-up" class="w-4.5 h-4.5 text-rose-500"></i> Trends Feed
+                                    </span>
+                                    <span
+                                        class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">Active</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button onclick="navigateTo('quizzes')"
+                                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-brand-600 transition">
+                                    <span class="flex items-center gap-2.5 text-sm font-semibold">
+                                        <i data-lucide="help-circle" class="w-4.5 h-4.5 text-blue-500"></i> Viral
+                                        Quizzes
+                                    </span>
+                                    <span
+                                        class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">New</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Portal Display Panel -->
+                <div class="lg:col-span-9 space-y-10">
+
+                    <!-- Popular AI Tools Grid -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold text-slate-900 tracking-tight">Interactive Content Generators
+                            </h2>
+                            <button onclick="navigateTo('tools')"
+                                class="text-sm font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1">
+                                Open All Tools <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="home-tools-grid">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Rich Knowledge Guides Feeds -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-xl font-bold text-slate-900 tracking-tight">Premium Knowledge Base &
+                                Evergreens</h2>
+                            <button onclick="navigateTo('knowledge')"
+                                class="text-sm font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1">
+                                Browse Guides <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="home-knowledge-grid">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Interactive Quizzes Feature Card -->
+                    <div
+                        class="bg-gradient-to-r from-violet-50 to-brand-50 border border-violet-100 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+                        <div class="space-y-3 max-w-md">
+                            <span
+                                class="inline-block bg-brand-100 text-brand-800 text-xs font-bold uppercase px-3 py-1 rounded-full">High
+                                User Session-Time</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">Test Your Skills &
+                                Digital Literacy</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Experience direct share-worthy evaluation profiles. Boost page views per user and
+                                compare matching traits instantly with friends.
+                            </p>
+                        </div>
+                        <button onclick="navigateTo('quizzes')"
+                            class="bg-gradient-to-r from-slate-950 to-brand-950 hover:from-slate-900 hover:to-brand-900 text-white font-bold text-sm px-6 py-4 rounded-2xl shadow-xl hover:brightness-110 active:scale-95 transition-all flex items-center gap-2 shrink-0 border border-violet-800">
+                            <span>Open Quiz Terminal</span>
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: KNOWLEDGE BASE ==================== -->
+        <section id="page-knowledge" class="hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5">
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Evergreen Knowledge Hub</h1>
+                <p class="text-slate-500 mt-2 text-base">Direct, clear explanations to complex terms, digital media
+                    checklists, and trending social slang.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="knowledge-full-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: ARTICLE DETAIL (SEO optimized H1 template) ==================== -->
+        <section id="page-knowledge-detail" class="hidden animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Main Content Body -->
+                <article
+                    class="lg:col-span-8 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+
+                    <!-- Breadcrumbs -->
+                    <div class="text-xs text-slate-400 flex items-center gap-2 flex-wrap">
+                        <span class="cursor-pointer hover:text-brand-600" onclick="navigateTo('home')">Home</span>
+                        <span>/</span>
+                        <span class="cursor-pointer hover:text-brand-600" onclick="navigateTo('knowledge')">Knowledge
+                            Hub</span>
+                        <span>/</span>
+                        <span class="text-slate-600" id="article-breadcrumb">Article Details</span>
+                    </div>
+
+                    <!-- Title (H1) -->
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight"
+                        id="article-title">
+                        Loading Premium HOSAM SEO Guide...
+                    </h1>
+
+                    <!-- Article Meta -->
+                    <div
+                        class="flex flex-wrap items-center gap-4 text-xs text-slate-500 border-b border-slate-100 pb-5">
+                        <span class="flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5"></i> HOSAM
+                            Authors</span>
+                        <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 3 Min
+                            Read</span>
+                        <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Updated
+                            Regularly</span>
+                    </div>
+
+                    <!-- Main Dynamic HTML Container -->
+                    <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4"
+                        id="article-body">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <!-- FAQs Section (Dynamic Schema support) -->
+                    <div class="border-t border-slate-200 pt-6 mt-8 space-y-4">
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="help-circle" class="w-5 h-5 text-brand-600"></i> Frequently Asked Questions
+                        </h2>
+                        <div id="article-faq" class="space-y-4">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- CTA Offer Block -->
+                    <div
+                        class="bg-violet-950 text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-violet-800">
+                        <div>
+                            <h4 class="font-bold text-brand-500">Need immediate copy or profile text?</h4>
+                            <p class="text-slate-300 text-xs mt-1">Generate social profiles, usernames, and safe
+                                passwords on our automated suite.</p>
+                        </div>
+                        <button onclick="navigateTo('tools')"
+                            class="bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs px-5 py-3 rounded-xl whitespace-nowrap transition-all shadow-md shadow-slate-950">
+                            Launch Free Tools Room
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- Sidebar (Internal linking loops) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="link" class="w-4 h-4 text-brand-500"></i> Recommended Guides
+                        </h3>
+                        <div class="space-y-3" id="sidebar-internal-links">
+                            <!-- Linked items -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: TOOLS ROOM ==================== -->
+        <section id="page-tools" class="hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5">
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">AI Utilities & Social Tools</h1>
+                <p class="text-slate-500 mt-2 text-base">Free browser utilities designed by HOSAM to generate profiles,
+                    strong safety keys, and write content easily.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="tools-full-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 5: ACTIVE TOOL INTERFACE ==================== -->
+        <section id="page-tool-runner" class="hidden animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Active Workspace -->
+                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <span class="cursor-pointer hover:text-brand-600" onclick="navigateTo('home')">Home</span>
+                        <span>/</span>
+                        <span class="cursor-pointer hover:text-brand-600" onclick="navigateTo('tools')">AI Tools</span>
+                        <span>/</span>
+                        <span class="text-slate-600" id="tool-breadcrumb">Tool Runner</span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-violet-50 text-brand-600 p-3 rounded-2xl" id="tool-head-icon">
+                            <!-- Loaded dynamically -->
+                        </div>
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="tool-title">AI Tool</h1>
+                            <p class="text-slate-500 text-sm mt-0.5" id="tool-desc">Quick microtool descriptor.</p>
+                        </div>
+                    </div>
+
+                    <!-- Input Elements -->
+                    <div class="border border-slate-100 rounded-2xl p-4 sm:p-6 bg-slate-50 space-y-4"
+                        id="tool-dynamic-interface">
+                        <!-- Fields injected here -->
+                    </div>
+
+                    <!-- Output Elements -->
+                    <div class="space-y-3 hidden" id="tool-result-container">
+                        <div class="flex justify-between items-center">
+                            <span
+                                class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-brand-500"></i> Generation Output
+                            </span>
+                            <button onclick="copyToolOutput()"
+                                class="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1 active:scale-95 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span id="copy-btn-text">Copy
+                                    Result</span>
+                            </button>
+                        </div>
+                        <div class="bg-slate-900 text-slate-100 font-mono text-sm rounded-xl p-4 border border-slate-800 break-words whitespace-pre-wrap select-all relative"
+                            id="tool-result-output">
+                            <!-- Result text -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tools Sidebar -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-4 h-4 text-brand-500"></i> Other Free Web Utilities
+                        </h3>
+                        <div class="grid grid-cols-1 gap-2" id="sidebar-tools-links">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 6: TRENDS BASE ==================== -->
+        <section id="page-trends" class="hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5">
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Active Online Trends & Tech News</h1>
+                <p class="text-slate-500 mt-2 text-base">Quick summaries covering viral movements, algorithm shifts, and
+                    modern gaming updates.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="trends-full-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 7: QUIZZES BASE ==================== -->
+        <section id="page-quizzes" class="hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5">
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Viral Interactive Quizzes</h1>
+                <p class="text-slate-500 mt-2 text-base">Test your technical credentials, evaluate safe practices, and
+                    find your online persona.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="quizzes-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 8: ACTIVE QUIZ RUNNER ==================== -->
+        <section id="page-quiz-runner" class="hidden animate-fade-in">
+            <div class="max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-md">
+
+                <!-- Progress Header -->
+                <div class="bg-slate-50 border-b border-slate-100 p-4 flex justify-between items-center">
+                    <button onclick="navigateTo('quizzes')"
+                        class="text-slate-500 hover:text-slate-800 text-sm flex items-center gap-1">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to List
+                    </button>
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide"
+                        id="quiz-progress-text">Question 1</span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 h-1.5">
+                    <div id="quiz-progress-bar" class="bg-brand-600 h-full transition-all duration-300"></div>
+                </div>
+
+                <!-- Quiz Workspace -->
+                <div class="p-6 sm:p-10 space-y-8">
+                    <div class="space-y-4">
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-tight animate-fade-in"
+                            id="quiz-question-title">
+                            Loading Question...
+                        </h2>
+                    </div>
+
+                    <div class="space-y-3" id="quiz-options-container">
+                        <!-- Option Buttons -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 9: QUIZ RESULTS PAGE ==================== -->
+        <section id="page-quiz-results" class="hidden animate-fade-in">
+            <div
+                class="max-w-xl mx-auto bg-gradient-to-br from-slate-950 to-brand-950 rounded-3xl text-white overflow-hidden shadow-2xl border border-brand-900/40">
+                <div class="p-8 sm:p-12 text-center space-y-6">
+                    <div
+                        class="w-16 h-16 bg-brand-500/10 text-brand-400 rounded-full border border-brand-500/20 flex items-center justify-center mx-auto text-2xl font-extrabold animate-bounce">
+                        🎉
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Your Evaluation
+                            Profile</span>
+                        <h1 class="text-3xl font-black text-white" id="quiz-final-profile-name">
+                            Digital Native Mastermind
+                        </h1>
+                    </div>
+
+                    <p class="text-slate-300 text-sm leading-relaxed" id="quiz-final-desc">
+                        Detail description explaining parameters analyzed dynamically.
+                    </p>
+
+                    <!-- Score Box -->
+                    <div class="bg-white/10 rounded-2xl p-4 border border-white/5 inline-block">
+                        <div class="text-slate-400 text-xs font-bold uppercase tracking-wider">Evaluation Compatibility
+                            Score</div>
+                        <div class="text-3xl font-black text-brand-300 mt-1" id="quiz-final-score">92% Match</div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+                        <button onclick="shareQuizResults()"
+                            class="bg-white text-slate-900 font-bold text-sm px-6 py-3 rounded-xl hover:bg-slate-100 active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="share" class="w-4 h-4"></i> Copy Result URL
+                        </button>
+                        <button onclick="navigateTo('quizzes')"
+                            class="bg-brand-500/30 text-white font-bold text-sm px-6 py-3 rounded-xl hover:bg-brand-500/40 active:scale-95 border border-brand-500/30 transition-all flex items-center justify-center gap-2">
+                            Try Another Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer Slot -->
+                <div class="bg-white border-t border-slate-100 p-6 text-center text-slate-900 rounded-b-3xl">
+                    <div class="text-slate-800 font-bold mb-1">Looking to level-up your technical career path?</div>
+                    <div class="text-slate-500 text-[11px]">Read through HOSAM's recommended tech books and programming
+                        paths.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 10: SEARCH RESULTS SECTION ==================== -->
+        <section id="page-search-results" class="hidden space-y-8 animate-fade-in">
+            <div class="border-b border-slate-200 pb-5">
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight" id="search-title-header">Search Results
+                </h1>
+                <p class="text-slate-500 mt-2 text-base" id="search-sub-header">Scanning guides, tools, and updates...
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="search-results-grid">
+                <!-- Injected results -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 11: PLATFORM SITEMAP ==================== -->
+        <section id="page-sitemap" class="hidden space-y-12 animate-fade-in">
+            <div>
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                    <i data-lucide="sitemap" class="w-8 h-8 text-brand-600"></i> HOSAM Platform Sitemap
+                </h1>
+                <p class="text-slate-500 mt-2">Designed for optimal search engine crawling, search safety indexation,
+                    and robotic navigation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Sitemap Knowledge base Column -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><i data-lucide="book-open"
+                            class="text-brand-600"></i> Evergreen SEO Guides</h2>
+                    <ul class="space-y-2 text-sm text-slate-600" id="sitemap-knowledge">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+                <!-- Sitemap Tools Column -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><i data-lucide="cpu"
+                            class="w-5 h-5 text-purple-500"></i> AI Micro-tools</h2>
+                    <ul class="space-y-2 text-sm text-slate-600" id="sitemap-tools">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+                <!-- Sitemap Trends/Miscellaneous Column -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2"><i data-lucide="trending-up"
+                            class="w-5 h-5 text-rose-500"></i> Trends & Insights</h2>
+                    <ul class="space-y-2 text-sm text-slate-600" id="sitemap-trends">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-8 space-y-4 max-w-3xl">
+                <h2 class="text-xl font-bold text-slate-900">Virtual robots.txt Configuration</h2>
+                <div
+                    class="bg-slate-900 text-slate-100 font-mono text-sm p-4 rounded-xl border border-slate-800 whitespace-pre">
+                    User-agent: *
+                    Allow: /
+                    Disallow: /admin/
+                    Disallow: /config/
+                    Sitemap: https://hosam.example.com/#sitemap
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PLATFORM FOOTER CREDITS -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-violet-900/40 mt-12 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+                <!-- Branding Column -->
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+                        <div
+                            class="bg-violet-900/50 text-brand-500 p-2 rounded-xl flex items-center justify-center border border-violet-500/30">
+                            <i data-lucide="tree-pine" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-black tracking-widest text-white">
+                            HOSAM
+                        </span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        An organic search power-house delivering browser-native utility generators and detailed
+                        definitions. Built for quick responses and top display ad performance.
+                    </p>
+                    <p class="text-[11px] text-brand-500 font-bold">
+                        Designed by HOSAM.
+                    </p>
+                </div>
+
+                <!-- Col 1: Knowledge Hub Links -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-widest mb-3">SEO Knowledge Hub</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('knowledge')"
+                                class="text-slate-400 hover:text-brand-500 text-left">Definitions & Guides</button></li>
+                        <li><button onclick="navigateTo('tools')"
+                                class="text-slate-400 hover:text-brand-500 text-left">AI Text Tools</button></li>
+                        <li><button onclick="navigateTo('trends')"
+                                class="text-slate-400 hover:text-brand-500 text-left">Algorithm & Trend Feeds</button>
+                        </li>
+                        <li><button onclick="navigateTo('quizzes')"
+                                class="text-slate-400 hover:text-brand-500 text-left">Personality Diagnostics</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 2: AI Tool shortcuts -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-widest mb-3">Browser utilities</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="openToolDirectly('bio-generator')"
+                                class="text-slate-400 hover:text-brand-500 text-left">Social Bio Generator</button></li>
+                        <li><button onclick="openToolDirectly('password-generator')"
+                                class="text-slate-400 hover:text-brand-500 text-left">Safety Key Generator</button></li>
+                        <li><button onclick="openToolDirectly('hashtag-generator')"
+                                class="text-slate-400 hover:text-brand-500 text-left">Social Hashtag Generator</button>
+                        </li>
+                        <li><button onclick="openToolDirectly('paraphraser')"
+                                class="text-slate-400 hover:text-brand-500 text-left">AI Writing Helper</button></li>
+                    </ul>
+                </div>
+
+                <!-- Compliance Box -->
+                <div class="space-y-2 text-xs">
+                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-widest mb-3">Compliance & Policy</h4>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Fully compliant with web publishing best practices. All tool computations happen locally inside
+                        client browser state blocks.
+                    </p>
+                    <div
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-violet-950 text-brand-500 border border-violet-800">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span> Content Safe Guard
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-violet-950 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; Hosam Network. Designed by HOSAM. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <button onclick="navigateTo('sitemap')" class="hover:text-white">Sitemap</button>
+                    <a href="#privacy" class="hover:text-white">Privacy Policy</a>
+                    <a href="#terms" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DYNAMIC CONTROLLERS, DATABASES & ROUTING SCRIPTS -->
+    <script>
+        // ==================== EVERGREEN SEO ARTICLES (Maximized, Undated) ====================
+        const KNOWLEDGE_ARTICLES = [
+            {
+                id: 'what-is-artificial-intelligence',
+                title: 'What is Artificial Intelligence? Clear Explanation for Beginners',
+                slug: 'what-is-ai',
+                excerpt: 'Learn the primary concepts of Artificial Intelligence (AI). Discover machine learning algorithms and neural nets in simple terms.',
+                category: 'Definitions',
+                icon: 'cpu',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Artificial Intelligence (AI) has shifted from academic labs into our everyday routines. Here is the straightforward guide explaining how it actually works.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">Defining Artificial Intelligence Simply</h2>
+                    <p>At its core, <strong>Artificial Intelligence</strong> refers to computers or software platforms designed to perform complicated tasks that historically demanded human intelligence. These tasks include voice recognition, logical problem solving, data analytics, and generative illustration or copywriting.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">How Does Machine Learning Differ?</h2>
+                    <p>Instead of manually writing static programs with strict rule sets, systems analyze massive volumes of example data. The platform recognizes repeated patterns and forms its own mathematical model to evaluate future prompts. This process is called <strong>Machine Learning</strong>.</p>
+                    
+                    <div class="bg-slate-50 border-l-4 border-brand-500 p-4 my-4 rounded-r-xl">
+                        <strong class="text-slate-800">Core takeaway:</strong> AI systems do not feel or think; they calculate statistical averages and patterns to match and respond to user parameters.
+                    </div>
+
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">Three Typical Daily Examples of AI</h2>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Content Algorithms:</strong> Platforms like YouTube analyze viewer sessions to serve up tailored suggestions.</li>
+                        <li><strong>Voice Assistants:</strong> Smart devices parse sound waves in real-time to execute verbal commands.</li>
+                        <li><strong>Predictive Keyboards:</strong> Messaging applications predict the next word in your sentence based on previous habits.</li>
+                    </ul>
+                `,
+                faqs: [
+                    { q: "Is AI dangerous?", a: "AI is a tool. While it introduces automation changes, the primary focus is to boost human efficiency rather than replace human workers." },
+                    { q: "What is generative AI?", a: "Generative AI is a subset of algorithms capable of producing new text, images, or media based on simple text prompts." }
+                ],
+                tag: 'AI Tools Suggestion'
+            },
+            {
+                id: 'how-to-start-youtube-channel',
+                title: 'How to Start a Successful YouTube Channel: Everlasting Checklist',
+                slug: 'start-youtube-channel',
+                excerpt: 'Ready to build your digital audience? Here is the absolute strategy to organize, record, and optimize your YouTube presence for traffic.',
+                category: 'Social Media',
+                icon: 'youtube',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Starting on YouTube is easier than most people think. You do not need expensive production studios to reach millions of viewers. Here is your fast launch checklist.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">1. Pinpoint Your Core Niche</h2>
+                    <p>Avoid trying to attract "everyone." A defined niche (like "unboxing mechanical keyboards") helps search bots align your videos with active searchers much quicker than generic categories.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">2. Focus on Perfect Audio Over Video</h2>
+                    <p>Viewers will tolerate average video resolutions, but they will leave immediately if your audio is static-filled or echoing. Invest in a reliable external clip-on microphone first.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">3. Master Thumbnail CTR (Click-Through Rate)</h2>
+                    <p>Your content cannot get views if nobody clicks. Devote ample creative energy to high-contrast thumbnails paired with short, curious titles.</p>
+                `,
+                faqs: [
+                    { q: "Can I use my mobile phone?", a: "Yes! Modern smartphones record high-definition video perfect for successful YouTube channels." },
+                    { q: "How do I monetize my channel?", a: "You can apply to the YouTube Partner Program once you reach subscription and watch-time milestones." }
+                ],
+                tag: 'Social Bio Generator'
+            },
+            {
+                id: 'understanding-internet-slang-rizz',
+                title: 'What Does "Rizz" Mean? Internet Slang Definitions Explained',
+                slug: 'meaning-of-rizz',
+                excerpt: 'Decode social media jargon. Learn the exact origin, meaning, and contextual usage of the viral slang word "rizz".',
+                category: 'Culture',
+                icon: 'message-circle',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Internet linguistic shifts happen rapidly. Understanding viral keywords helps you navigate online discussions smoothly. Here is the rizz breakdown.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">The Definition of "Rizz"</h2>
+                    <p><strong>Rizz</strong> is a modern slang term meaning personal charm, charisma, or the ability to attract others through verbal styling and confidence.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">Linguistic Origin</h2>
+                    <p>The term is a shortened, colloquial spelling of the middle syllable of the word "char-<strong>ris</strong>-ma." It went viral via popular streaming platforms and short-form video apps before making it into dictionaries.</p>
+                `,
+                faqs: [
+                    { q: "How is 'rizz' used in conversations?", a: "It is often used to describe someone with excellent communication or social magnetism." }
+                ],
+                tag: 'Social Bio Generator'
+            },
+            {
+                id: 'search-engine-optimization-basics',
+                title: 'Search Engine Optimization (SEO) Basics for Beginners',
+                slug: 'seo-basics',
+                excerpt: 'Unlock organic search traffic. Discover how on-page optimization, backlink development, and keyword research rank websites on Google.',
+                category: 'Marketing',
+                icon: 'search',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Search Engine Optimization (SEO) is the art and science of preparing your web pages to rank higher on search engines like Google. Here are the core pillars.</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">The Pillars of Modern SEO</h2>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Keyword Research:</strong> Finding what your audience is actively typing into search boxes.</li>
+                        <li><strong>On-Page SEO:</strong> Optimizing titles, header structures, and paragraphs with selected keywords.</li>
+                        <li><strong>Technical SEO:</strong> Ensuring your website loads extremely fast and is easy for mobile searchers.</li>
+                        <li><strong>Authority / Backlinks:</strong> Earning mentions and links from other established sites.</li>
+                    </ul>
+                `,
+                faqs: [
+                    { q: "How long does SEO take to work?", a: "Typically, new pages take a few weeks to several months to register authority and show up in search rankings." }
+                ],
+                tag: 'Viral Hashtag Generator'
+            },
+            {
+                id: 'demystifying-cryptocurrency-blockchain',
+                title: 'What is Cryptocurrency & Blockchain? Simple Guide',
+                slug: 'crypto-blockchain-explained',
+                excerpt: 'Demystify digital currencies. Learn how distributed ledger tech, digital wallets, and Bitcoin work without complex jargon.',
+                category: 'Finance',
+                icon: 'wallet',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Cryptocurrency has grown into a major alternative economic category. But what is it, and how does blockchain validate transactions?</p>
+                    
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">The Blockchain Concept Explained Simply</h2>
+                    <p>Imagine a digital ledger of transactions that is cloned and distributed across a global network of computers. Every time a transaction occurs, it is recorded and validated across the entire network, making alterations practically impossible. This decentralized ledger is called a <strong>blockchain</strong>.</p>
+                `,
+                faqs: [
+                    { q: "What is Bitcoin?", a: "Bitcoin was the first decentralized cryptocurrency launched to facilitate direct peer-to-peer digital transactions." }
+                ],
+                tag: 'Password Generator'
+            },
+            {
+                id: 'what-is-cloud-computing',
+                title: 'What is Cloud Computing? Simple Infrastructure Guide',
+                slug: 'cloud-computing-explained',
+                excerpt: 'Uncover the tech behind remote servers. Learn the definitions of SaaS, PaaS, and cloud databases in simple words.',
+                category: 'Infrastructure',
+                icon: 'cloud',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">We interact with cloud infrastructure every day when saving photos, reading emails, or streaming media. Here is how remote servers run.</p>
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">Understanding the Term "Cloud"</h2>
+                    <p>Instead of executing programs or storing documents locally on your personal hard drive, you access processing power and storage hosted on remote computers over the internet.</p>
+                `,
+                faqs: [
+                    { q: "What does SaaS stand for?", a: "SaaS means Software as a Service, referring to applications accessed via browsers instead of traditional local installations." }
+                ],
+                tag: 'Password Generator'
+            },
+            {
+                id: 'social-media-algorithms',
+                title: 'How Do Social Media Algorithms Work?',
+                slug: 'social-algorithms',
+                excerpt: 'Learn the math behind viral posts. Understand how TikTok, Instagram, and YouTube decide which content gets shown.',
+                category: 'Social Media',
+                icon: 'share-2',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Ever wonder why certain posts get millions of views while others get zero? It all boils down to algorithm mathematics and behavioral loops.</p>
+                    <h2 class="text-xl font-bold text-slate-950 mt-6 mb-2">The Core Goal of Every Platform</h2>
+                    <p>Social networks earn revenue through displaying advertisements. Therefore, their algorithms are programmed to maximize <strong>user watch duration</strong> and interaction metrics.</p>
+                `,
+                faqs: [
+                    { q: "What triggers virality?", a: "High average watch duration, rapid comment sections, and direct shares to friends are the strongest signals." }
+                ],
+                tag: 'Viral Hashtag Generator'
+            },
+            {
+                id: 'intro-to-web3-metaverse',
+                title: 'Introduction to Web3 and Decentralized Systems',
+                slug: 'web3-metaverse',
+                excerpt: 'Explore the next iteration of the web. Learn the concepts of decentralized identity, web ownership, and virtual worlds.',
+                category: 'Culture',
+                icon: 'globe',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">The web has evolved from read-only directory spaces to interactive spaces, and is now migrating toward absolute ownership. Here is Web3.</p>
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">The Three Eras of the Web</h2>
+                    <p><strong>Web1:</strong> Read-only directories. <strong>Web2:</strong> Interactive platforms controlled by central corporations. <strong>Web3:</strong> Decentralized communities owned by the users themselves.</p>
+                `,
+                faqs: [
+                    { q: "Do I need special hardware for Web3?", a: "No. Standard modern browsers and web extensions are all that are needed to explore Web3." }
+                ],
+                tag: 'AI Tools Suggestion'
+            },
+            {
+                id: 'essential-cybersecurity-habits',
+                title: 'Essential Cybersecurity Habits for Everyday Users',
+                slug: 'cybersecurity-habits',
+                excerpt: 'Keep your personal accounts safe. Learn how to prevent credential theft, secure smart devices, and spot digital phishers.',
+                category: 'Definitions',
+                icon: 'shield',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Protecting your virtual identity is extremely critical. Cyber criminals use sophisticated tactics to bypass simple locks. Here is how to lock down your accounts.</p>
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">1. Use Multi-Factor Authentication (MFA)</h2>
+                    <p>Adding a security check code on your mobile device prevents hackers from getting in even if they manage to discover your main password.</p>
+                `,
+                faqs: [
+                    { q: "What is phishing?", a: "Phishing is when bad actors trick you into sharing passwords or card numbers using fake emails or cloned login pages." }
+                ],
+                tag: 'Password Generator'
+            },
+            {
+                id: 'how-affiliate-marketing-works',
+                title: 'How Affiliate Marketing Works: Passive Income Guide',
+                slug: 'affiliate-marketing-basics',
+                excerpt: 'Start earning through digital recommendations. Learn how referral cookies, link tracking, and commissions function.',
+                category: 'Marketing',
+                icon: 'trending-up',
+                body: `
+                    <p class="lead text-lg text-slate-600 font-medium">Affiliate marketing is a popular method to monetize blogs and video content. Learn how simple links generate income streams.</p>
+                    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-2">The Simple Referral Process</h2>
+                    <p>You place unique product tracking links inside your high-quality guides. When readers click and buy, the parent company pays you a share of the sale as a reward.</p>
+                `,
+                faqs: [
+                    { q: "Is affiliate marketing free to join?", a: "Yes. Most reputable e-commerce companies have free programs open to any creator with an active audience." }
+                ],
+                tag: 'AI Content Paraphraser'
+            }
+        ];
+
+        // ==================== AI WEBUTILITY TOOLS DATABASE ====================
+        const AI_TOOLS = [
+            {
+                id: 'username-generator',
+                title: 'AI Username Generator',
+                desc: 'Instantly generate cool, sleek, and high-CTR usernames for TikTok, Instagram, and Discord.',
+                icon: 'user-plus',
+                fields: [
+                    { id: 'keyword', label: 'Primary Keyword / Niche', type: 'text', placeholder: 'e.g., gamer, tech, minimalist' },
+                    { id: 'style', label: 'Username Vibe', type: 'select', options: ['Sleek Tech', 'Lofi Aesthetic', 'Short Minimalist', 'Retro Gamer'] }
+                ],
+                generate: (inputs) => {
+                    const kw = inputs.keyword || 'user';
+                    const styles = {
+                        'Sleek Tech': [`Neo_${kw}`, `Quantum_${kw}`, `AI_${kw}`, `Cypher_${kw}`],
+                        'Lofi Aesthetic': [`Sweet_${kw}`, `Cloudy_${kw}`, `Lofi_${kw}`, `Peachy_${kw}`],
+                        'Short Minimalist': [`ix_${kw}`, `o_${kw}`, `v_${kw}`, `z_${kw}`],
+                        'Retro Gamer': [`${kw}_Alpha`, `Pixel_${kw}`, `Gamer_${kw}`, `Resto_${kw}`]
+                    };
+                    const selections = styles[inputs.style] || styles['Sleek Tech'];
+                    return selections.map(s => `@${s.toLowerCase()}`).join('\n');
+                }
+            },
+            {
+                id: 'bio-generator',
+                title: 'Social Bio Generator',
+                desc: 'Generate creative, high-follow social bios with matching emoji styling for your profile.',
+                icon: 'sparkles',
+                fields: [
+                    { id: 'focus', label: 'Primary Focus / Skillset', type: 'text', placeholder: 'e.g., Photographer, Web Developer, Writer' },
+                    { id: 'tone', label: 'Presentation Tone', type: 'select', options: ['Witty & Creative', 'Minimalist Slate', 'Corporate Pro'] }
+                ],
+                generate: (inputs) => {
+                    const focus = inputs.focus || 'Creator';
+                    const tones = {
+                        'Witty & Creative': [`✨ Turning coffee into ${focus} | 🚀 Dreaming bigger than my screen | 👇 DM for collabs!`, `🎨 Master of ${focus} | 🧠 Quiet observer | 📍 Join the journey below!`],
+                        'Minimalist Slate': [`• ${focus} thoughts.\n• Visual architect.\n• Minimal lifestyle.`, `🌿 ${focus.toLowerCase()} logs.\n☕️ Coffee enthusiast.\n📂 Gallery linked below.`],
+                        'Corporate Pro': [`💼 Specializing in ${focus} | 📈 Driven by creative data | ✉️ partner@domain.com`, `🔍 Leading next-gen steps in ${focus}. Dedicated to helping systems scale. Let's connect!`]
+                    };
+                    const selections = tones[inputs.tone] || tones['Witty & Creative'];
+                    return selections.join('\n\n--- OPTION ---\n\n');
+                }
+            },
+            {
+                id: 'hashtag-generator',
+                title: 'Viral Social Hashtag Tool',
+                desc: 'Calculate high-volume hashtags tailored to your topic to boost short-form algorithm impressions.',
+                icon: 'hash',
+                fields: [
+                    { id: 'topic', label: 'Your Post Topic', type: 'text', placeholder: 'e.g., productivity, lofi music, vegan' }
+                ],
+                generate: (inputs) => {
+                    const topic = (inputs.topic || 'viral').replace(/\s+/g, '').toLowerCase();
+                    return `#${topic} #trending${topic} #${topic}life #${topic}network #${topic}tips #trending #viralvideo #contentcreator #hosam`;
+                }
+            },
+            {
+                id: 'password-generator',
+                title: 'Strong Password Generator',
+                desc: 'Craft localized secure, high-entropy passwords to safeguard keys and database credentials.',
+                icon: 'lock',
+                fields: [
+                    { id: 'len', label: 'Safety Length', type: 'select', options: ['12 Characters', '16 Characters', '24 Characters'] }
+                ],
+                generate: (inputs) => {
+                    const length = parseInt(inputs.len) || 16;
+                    const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+=-";
+                    let pass = "";
+                    for (let i = 0; i < length; i++) {
+                        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+                    }
+                    return pass;
+                }
+            },
+            {
+                id: 'paraphraser',
+                title: 'AI Content Paraphraser',
+                desc: 'Rewrite paragraphs instantly to avoid repetition, make them punchy, and optimize for readability.',
+                icon: 'refresh-cw',
+                fields: [
+                    { id: 'text', label: 'Original Text Block', type: 'textarea', placeholder: 'Paste your sentence or paragraph here...' }
+                ],
+                generate: (inputs) => {
+                    const raw = inputs.text || '';
+                    if (!raw.trim()) return "Please enter some original text first!";
+                    let mod = raw
+                        .replace(/artificial intelligence/gi, "AI technologies")
+                        .replace(/very/gi, "highly")
+                        .replace(/important/gi, "pivotal")
+                        .replace(/start/gi, "launch")
+                        .replace(/make/gi, "formulate")
+                        .replace(/use/gi, "employ");
+                    return `✨ REWRITTEN VERSION:\n\n${mod}`;
+                }
+            }
+        ];
+
+        // ==================== TRENDING SECTION (Undated) ====================
+        const TRENDING_UPDATES = [
+            {
+                id: 'tiktok-algorithm-shifts',
+                title: 'TikTok Algorithm Update: How Creators Can Gain Organic Traffic',
+                excerpt: 'Recent programmatic updates emphasize immediate watch metrics, caption hooks, and localized audio tracks.',
+                category: 'Social Media',
+                badge: 'Hot Update',
+                readTime: '2 min read'
+            },
+            {
+                id: 'open-source-video-models',
+                title: 'Open Source AI Video Generation Capability Reaches Cinematic Realism',
+                excerpt: 'The newest open-source libraries generate realistic human motion from simple browser prompts.',
+                category: 'Technology',
+                badge: 'Breaking Tech',
+                readTime: '3 min read'
+            },
+            {
+                id: 'retro-gaming-growth',
+                title: 'Retro Consoles Surge in Google Search Volume Among Younger Demographics',
+                excerpt: 'Lofi visual console guides and cartridge restoration tutorials receive massive search interest.',
+                category: 'Gaming',
+                badge: 'Viral Stats',
+                readTime: '2 min read'
+            }
+        ];
+
+        // ==================== INTERACTIVE VIRAL QUIZZES ====================
+        const QUIZZES = [
+            {
+                id: 'career-personality-test',
+                title: 'Which High-Paying Tech Specialization Fits Your Core Personality?',
+                desc: 'Test your logical patterns, design preferences, and schedule style to identify your ideal modern career path.',
+                questions: [
+                    {
+                        q: "How do you prefer to solve structural problems?",
+                        options: [
+                            { text: "Mapping out blueprints and design hierarchies.", score: 'Analyst' },
+                            { text: "Writing code blocks and executing operations.", score: 'Developer' },
+                            { text: "Crafting visual templates and user navigation flows.", score: 'Designer' }
+                        ]
+                    },
+                    {
+                        q: "Which workspace style keeps you most motivated?",
+                        options: [
+                            { text: "A dashboard displaying clean tracking metrics.", score: 'Analyst' },
+                            { text: "An elegant, dark-themed code editor.", score: 'Developer' },
+                            { text: "A canvas showing rich, modern color palettes.", score: 'Designer' }
+                        ]
+                    },
+                    {
+                        q: "Pick your favorite leisure project:",
+                        options: [
+                            { text: "Analyzing investment trends or data patterns.", score: 'Analyst' },
+                            { text: "Building automated tools or customized widgets.", score: 'Developer' },
+                            { text: "Designing visual layouts or branding concepts.", score: 'Designer' }
+                        ]
+                    }
+                ],
+                results: {
+                    'Analyst': {
+                        name: "Strategic Systems & Product Analyst",
+                        desc: "You prioritize system logic, efficiency, and data-backed pathways. Your structured thinking makes you an excellent leader for tech companies scaling their assets."
+                    },
+                    'Developer': {
+                        name: "Full-Stack Software Engineer",
+                        desc: "You excel at building structural foundations and technical logic. Writing reliable code and watching machines execute tasks perfectly is your true element."
+                    },
+                    'Designer': {
+                        name: "User-Experience (UX) Architect",
+                        desc: "You possess a powerful eye for visuals, interface flows, and human emotions. You make complex software feel accessible and satisfying to use."
+                    }
+                }
+            },
+            {
+                id: 'digital-native-iq',
+                title: 'Are You a True Digital Native? Internet IQ Evaluation',
+                desc: 'Evaluate your command of system networking, digital safety habits, and generative systems.',
+                questions: [
+                    {
+                        q: "What is the primary security improvement of HTTPS over standard HTTP?",
+                        options: [
+                            { text: "It encrypts the communication channel between browser and server.", score: 'High' },
+                            { text: "It caches visual media assets for faster loading.", score: 'Low' },
+                            { text: "It saves bandwidth over mobile connections.", score: 'Low' }
+                        ]
+                    },
+                    {
+                        q: "How do you verify if an email from your bank is legitimate?",
+                        options: [
+                            { text: "Inspecting the domain details of the sender and link address.", score: 'High' },
+                            { text: "Entering your details on the site to see if they are accepted.", score: 'Low' },
+                            { text: "Replying directly to verify.", score: 'Low' }
+                        ]
+                    }
+                ],
+                results: {
+                    'High': {
+                        name: "Cyber Defense Specialist",
+                        desc: "Superb. Your internet intelligence metrics are exceptionally high. You understand safe networking, web protocols, and modern cybersecurity protocols perfectly."
+                    },
+                    'Low': {
+                        name: "Digital Explorer",
+                        desc: "You enjoy navigating everyday platforms comfortably, but studying basic security hygiene will protect your devices and account keys much better."
+                    }
+                }
+            },
+            {
+                id: 'social-influence-persona',
+                title: 'What Category of Online Influencer Matches Your Social Output?',
+                desc: 'Find out whether your media, typing habits, and creative tone fit educational, entertaining, or lifestyle archetypes.',
+                questions: [
+                    {
+                        q: "Which format do you find easiest to produce?",
+                        options: [
+                            { text: "Short-form spoken guides explaining deep topics.", score: 'Educator' },
+                            { text: "Humorous sketches, memes, or comedic audio reactions.", score: 'Entertainer' },
+                            { text: "Curated photos of workspaces, travel, and books.", score: 'Lifestyle' }
+                        ]
+                    },
+                    {
+                        q: "How do you want your audience to feel after seeing your post?",
+                        options: [
+                            { text: "Informed, competent, and armed with new hacks.", score: 'Educator' },
+                            { text: "Amused, laughing, and ready to tag friends.", score: 'Entertainer' },
+                            { text: "Inspired, calm, and desiring a premium style.", score: 'Lifestyle' }
+                        ]
+                    }
+                ],
+                results: {
+                    'Educator': {
+                        name: "Niche Authority & Teacher",
+                        desc: "You thrive on sharing knowledge and packing educational value into direct segments. Your audience looks to you as a trusted source of skills."
+                    },
+                    'Entertainer': {
+                        name: "Viral Content Master",
+                        desc: "You possess a powerful understanding of audience humor, sound patterns, and pacing. You are naturally skilled at capturing attention feeds."
+                    },
+                    'Lifestyle': {
+                        name: "Aesthetic Influencer",
+                        desc: "You excel at visual styling, premium defaults, and quiet luxury. Your content sets design trends and inspires lifestyles."
+                    }
+                }
+            }
+        ];
+
+
+        // ==================== STATE MANAGEMENT ENGINE ====================
+        let activePage = 'home';
+        let activeQuiz = null;
+        let activeQuizStep = 0;
+        let quizAnswers = [];
+        let activeTool = null;
+
+        function navigateTo(targetId) {
+            // Close mobile trigger navigation
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Hide all routing elements
+            const sections = document.querySelectorAll('main > section');
+            sections.forEach(s => s.classList.add('hidden'));
+
+            // Show active element
+            const activeSec = document.getElementById(`page-${targetId}`);
+            if (activeSec) {
+                activeSec.classList.remove('hidden');
+                activePage = targetId;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Sync navigation highlights with emerald/dark themes
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(l => {
+                l.classList.remove('text-brand-500', 'bg-slate-900', 'border-b-2', 'border-violet-500');
+            });
+
+            // Highlight the active button
+            const activeBtn = document.getElementById(`nav-btn-${targetId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-brand-500', 'bg-slate-900/60');
+            }
+
+            updateSEOMetadata(targetId);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== CUSTOM TOAST NOTIFICATION SYSTEM ====================
+        function showToast(message, iconName = 'check') {
+            const toast = document.getElementById('custom-toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.setAttribute('data-lucide', iconName);
+            lucide.createIcons();
+
+            // Slide up and Fade in
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            // Fade out after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+
+        // ==================== SEARCH CONTROLLER ====================
+        function executeSearch(query) {
+            if (!query.trim()) return;
+
+            const matches = [];
+            const term = query.toLowerCase();
+
+            // Search Articles
+            KNOWLEDGE_ARTICLES.forEach(art => {
+                if (art.title.toLowerCase().includes(term) || art.excerpt.toLowerCase().includes(term)) {
+                    matches.push({ type: 'article', data: art });
+                }
+            });
+
+            // Search Tools
+            AI_TOOLS.forEach(tool => {
+                if (tool.title.toLowerCase().includes(term) || tool.desc.toLowerCase().includes(term)) {
+                    matches.push({ type: 'tool', data: tool });
+                }
+            });
+
+            // Search Trends
+            TRENDING_UPDATES.forEach(tr => {
+                if (tr.title.toLowerCase().includes(term) || tr.excerpt.toLowerCase().includes(term)) {
+                    matches.push({ type: 'trend', data: tr });
+                }
+            });
+
+            const grid = document.getElementById('search-results-grid');
+            const title = document.getElementById('search-title-header');
+            const sub = document.getElementById('search-sub-header');
+
+            title.textContent = `Search results for: "${query}"`;
+            sub.textContent = `Found ${matches.length} matches inside Hosam Network.`;
+            grid.innerHTML = '';
+
+            if (matches.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-slate-500">
+                        <i data-lucide="alert-triangle" class="w-12 h-12 mx-auto text-violet-500 mb-2"></i>
+                        <p class="font-bold text-slate-800 text-lg">No matches found on BT Network.</p>
+                        <p class="text-xs mt-1">Try typing simpler queries like "AI", "SEO", "Bio", "Password", or "Hashtag".</p>
+                    </div>
+                `;
+            } else {
+                matches.forEach(m => {
+                    if (m.type === 'article') {
+                        grid.innerHTML += `
+                            <div onclick="openArticle('${m.data.id}')" class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-violet-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block bg-violet-50 text-violet-750 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-3">Knowledge Guide</span>
+                                    <h3 class="font-bold text-slate-900 leading-snug line-clamp-2">${m.data.title}</h3>
+                                    <p class="text-slate-500 text-xs mt-2 line-clamp-3">${m.data.excerpt}</p>
+                                </div>
+                                <span class="text-xs text-brand-600 font-bold mt-4 inline-flex items-center gap-1">Read Article <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></span>
+                            </div>
+                        `;
+                    } else if (m.type === 'tool') {
+                        grid.innerHTML += `
+                            <div onclick="openToolDirectly('${m.data.id}')" class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-purple-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block bg-purple-50 text-purple-700 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-3">AI Utility</span>
+                                    <h3 class="font-bold text-slate-900 leading-snug">${m.data.title}</h3>
+                                    <p class="text-slate-500 text-xs mt-2 line-clamp-2">${m.data.desc}</p>
+                                </div>
+                                <span class="text-xs text-brand-600 font-bold mt-4 inline-flex items-center gap-1">Launch Tool <i data-lucide="play" class="w-3.5 h-3.5"></i></span>
+                            </div>
+                        `;
+                    } else if (m.type === 'trend') {
+                        grid.innerHTML += `
+                            <div onclick="navigateTo('trends')" class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-rose-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
+                                <div>
+                                    <span class="inline-block bg-rose-550 text-rose-700 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-3">Live Trend</span>
+                                    <h3 class="font-bold text-slate-900 leading-snug line-clamp-2">${m.data.title}</h3>
+                                    <p class="text-slate-500 text-xs mt-2 line-clamp-3">${m.data.excerpt}</p>
+                                </div>
+                                <span class="text-xs text-brand-600 font-bold mt-4 inline-flex items-center gap-1">Open Trends Feed <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+                            </div>
+                        `;
+                    }
+                });
+            }
+
+            navigateTo('search-results');
+            lucide.createIcons();
+        }
+
+
+        // ==================== METADATA & SCHEMA ====================
+        function updateSEOMetadata(route, item = null) {
+            const desc = document.getElementById('meta-description');
+            const schema = document.getElementById('seo-schema');
+            let docTitle = "Hosam - Premium Knowledge, AI Tools & Quizzes";
+            let descContent = "Access premium SEO descriptions, simple definitions, AI text generators, custom social generators, and character tests designed by HOSAM.";
+            let schemaJson = {};
+
+            if (route === 'home') {
+                schemaJson = {
+                    "@context": "https://schema.org",
+                    "@type": "WebSite",
+                    "name": "HOSAM",
+                    "url": "https://hosam.example.com"
+                };
+            } else if (route === 'knowledge-detail' && item) {
+                docTitle = `${item.title} | Hosam`;
+                descContent = item.excerpt;
+                schemaJson = {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "headline": item.title,
+                    "description": item.excerpt,
+                    "author": { "@type": "Organization", "name": "HOSAM Network" }
+                };
+            } else if (route === 'tool-runner' && item) {
+                docTitle = `Free ${item.title} - Online Generator | Hosam`;
+                descContent = item.desc;
+                schemaJson = {
+                    "@context": "https://schema.org",
+                    "@type": "WebApplication",
+                    "name": item.title,
+                    "operatingSystem": "All"
+                };
+            }
+
+            document.title = docTitle;
+            desc.setAttribute('content', descContent);
+            schema.textContent = JSON.stringify(schemaJson, null, 2);
+        }
+
+
+        // ==================== RENDERING LOGIC ====================
+        function initializePlatformData() {
+
+            // Build Quick Trends on Homepage
+            const trendingQuick = document.getElementById('trending-quick-grid');
+            trendingQuick.innerHTML = '';
+            TRENDING_UPDATES.forEach(tr => {
+                trendingQuick.innerHTML += `
+                    <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm hover:border-violet-500 hover:shadow-md transition flex flex-col justify-between cursor-pointer" onclick="navigateTo('trends')">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-[10px] bg-violet-50 text-violet-700 font-bold px-2.5 py-1 rounded-full uppercase">${tr.badge}</span>
+                                <span class="text-[10px] text-slate-400 font-semibold">${tr.readTime}</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${tr.title}</h3>
+                        </div>
+                        <span class="text-xs text-brand-600 font-bold mt-4 inline-flex items-center gap-1">Fast Read <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+                    </div>
+                `;
+            });
+
+            // Build Tools lists
+            const homeTools = document.getElementById('home-tools-grid');
+            const toolsFull = document.getElementById('tools-full-grid');
+            homeTools.innerHTML = '';
+            toolsFull.innerHTML = '';
+
+            AI_TOOLS.forEach((tool, i) => {
+                const html = `
+                    <div class="bg-white border border-slate-200 p-5 rounded-2xl hover:border-violet-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between" onclick="openToolDirectly('${tool.id}')">
+                        <div class="space-y-3">
+                            <div class="bg-violet-50 text-brand-600 p-2.5 rounded-xl inline-block">
+                                <i data-lucide="${tool.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm">${tool.title}</h3>
+                                <p class="text-slate-500 text-xs mt-1.5 line-clamp-2 leading-relaxed">${tool.desc}</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-50 flex items-center justify-between">
+                            <span class="text-[10px] text-slate-450 font-bold text-slate-400 uppercase tracking-wider">Browser-Native</span>
+                            <span class="text-xs font-semibold text-brand-600 inline-flex items-center gap-0.5">Use Tool <i data-lucide="play" class="w-3 h-3"></i></span>
+                        </div>
+                    </div>
+                `;
+
+                if (i < 3) homeTools.innerHTML += html;
+                toolsFull.innerHTML += html;
+            });
+
+            // Build Knowledge grids
+            const homeKnowledge = document.getElementById('home-knowledge-grid');
+            const knowledgeFull = document.getElementById('knowledge-full-grid');
+            homeKnowledge.innerHTML = '';
+            knowledgeFull.innerHTML = '';
+
+            KNOWLEDGE_ARTICLES.forEach((art, i) => {
+                const html = `
+                    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-violet-500 transition cursor-pointer flex flex-col justify-between" onclick="openArticle('${art.id}')">
+                        <div class="p-5 space-y-3">
+                            <span class="text-[10px] bg-slate-100 text-slate-600 font-bold px-2.5 py-1 rounded-full uppercase">${art.category}</span>
+                            <h3 class="font-bold text-slate-900 text-base leading-snug line-clamp-2">${art.title}</h3>
+                            <p class="text-slate-500 text-xs line-clamp-3 leading-relaxed">${art.excerpt}</p>
+                        </div>
+                        <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs text-brand-600 font-semibold">
+                            <span>Read Explainer Guide</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                `;
+
+                if (i < 4) homeKnowledge.innerHTML += html;
+                knowledgeFull.innerHTML += html;
+            });
+
+            // Build Trends feed
+            const trendsFull = document.getElementById('trends-full-grid');
+            trendsFull.innerHTML = '';
+            TRENDING_UPDATES.forEach(tr => {
+                trendsFull.innerHTML += `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] bg-violet-50 text-violet-750 font-bold px-2.5 py-1 rounded-full uppercase">${tr.category}</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">${tr.readTime}</span>
+                        </div>
+                        <h2 class="font-bold text-slate-900 text-base leading-snug">${tr.title}</h2>
+                        <p class="text-slate-600 text-xs leading-relaxed">${tr.excerpt}</p>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-[10px] text-green-600 font-bold flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse"></span> Dynamic Verification
+                            </span>
+                            <button onclick="executeSearch('${tr.category}')" class="text-xs font-bold text-brand-600 hover:text-brand-700">Explore Guides</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Build Quizzes grids
+            const quizzesGrid = document.getElementById('quizzes-grid');
+            quizzesGrid.innerHTML = '';
+            QUIZZES.forEach(qz => {
+                quizzesGrid.innerHTML += `
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="bg-violet-50 text-brand-600 p-3 rounded-2xl inline-block">
+                                <i data-lucide="help-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg sm:text-xl leading-tight">${qz.title}</h3>
+                                <p class="text-slate-500 text-xs sm:text-sm mt-2 leading-relaxed">${qz.desc}</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-400 font-semibold">${qz.questions.length} Diagnostic Stages</span>
+                            <button onclick="startQuiz('${qz.id}')" class="bg-slate-950 hover:bg-slate-900 border border-violet-950 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                                Launch Quiz
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Build Sitemap links
+            const smK = document.getElementById('sitemap-knowledge');
+            const smT = document.getElementById('sitemap-tools');
+            const smTr = document.getElementById('sitemap-trends');
+
+            smK.innerHTML = '';
+            smT.innerHTML = '';
+            smTr.innerHTML = '';
+
+            KNOWLEDGE_ARTICLES.forEach(art => {
+                smK.innerHTML += `<li><button onclick="openArticle('${art.id}')" class="hover:text-brand-600 text-left">#knowledge/${art.slug}</button></li>`;
+            });
+            AI_TOOLS.forEach(tool => {
+                smT.innerHTML += `<li><button onclick="openToolDirectly('${tool.id}')" class="hover:text-brand-600 text-left">#tools/${tool.id}</button></li>`;
+            });
+            TRENDING_UPDATES.forEach(tr => {
+                smTr.innerHTML += `<li><button onclick="navigateTo('trends')" class="hover:text-brand-600 text-left">#trends/${tr.id}</button></li>`;
+            });
+
+            lucide.createIcons();
+        }
+
+
+        // ==================== ROUTE RENDERS ====================
+        function openArticle(artId) {
+            const art = KNOWLEDGE_ARTICLES.find(a => a.id === artId);
+            if (!art) return;
+
+            document.getElementById('article-breadcrumb').textContent = art.title;
+            document.getElementById('article-title').textContent = art.title;
+            document.getElementById('article-body').innerHTML = art.body;
+
+            // Render FAQ Schema elements
+            const faqBox = document.getElementById('article-faq');
+            faqBox.innerHTML = '';
+            art.faqs.forEach(f => {
+                faqBox.innerHTML += `
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl space-y-1">
+                        <h4 class="font-bold text-slate-900 text-sm">${f.q}</h4>
+                        <p class="text-slate-600 text-xs leading-relaxed">${f.a}</p>
+                    </div>
+                `;
+            });
+
+            // Sidebar Internal Links Block
+            const sidebarLinks = document.getElementById('sidebar-internal-links');
+            sidebarLinks.innerHTML = '';
+            KNOWLEDGE_ARTICLES.filter(a => a.id !== artId).slice(0, 4).forEach(rel => {
+                sidebarLinks.innerHTML += `
+                    <div onclick="openArticle('${rel.id}')" class="p-3 rounded-xl hover:bg-slate-50 cursor-pointer transition border border-transparent hover:border-slate-100 flex items-start gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4 text-brand-500 mt-0.5 shrink-0"></i>
+                        <h4 class="font-bold text-slate-800 text-xs leading-snug line-clamp-2">${rel.title}</h4>
+                    </div>
+                `;
+            });
+
+            navigateTo('knowledge-detail');
+            updateSEOMetadata('knowledge-detail', art);
+            lucide.createIcons();
+        }
+
+
+        // ==================== DYNAMIC TOOL ENGINE ====================
+        function openToolDirectly(toolId) {
+            const tool = AI_TOOLS.find(t => t.id === toolId);
+            if (!tool) return;
+
+            activeTool = tool;
+            document.getElementById('tool-breadcrumb').textContent = tool.title;
+            document.getElementById('tool-title').textContent = tool.title;
+            document.getElementById('tool-desc').textContent = tool.desc;
+
+            const iconContainer = document.getElementById('tool-head-icon');
+            iconContainer.innerHTML = `<i data-lucide="${tool.icon}" class="w-6 h-6 text-brand-600"></i>`;
+
+            const interfaceContainer = document.getElementById('tool-dynamic-interface');
+            interfaceContainer.innerHTML = '';
+
+            tool.fields.forEach(f => {
+                let html = `<div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide">${f.label}</label>`;
+
+                if (f.type === 'text') {
+                    html += `<input type="text" id="tool-input-${f.id}" placeholder="${f.placeholder}" class="w-full px-4 py-2.5 bg-white border border-slate-200 text-sm rounded-xl focus:ring-2 focus:ring-brand-500 outline-none transition">`;
+                } else if (f.type === 'select') {
+                    html += `<select id="tool-input-${f.id}" class="w-full px-4 py-2.5 bg-white border border-slate-200 text-sm rounded-xl focus:ring-2 focus:ring-brand-500 outline-none transition">`;
+                    f.options.forEach(opt => {
+                        html += `<option value="${opt}">${opt}</option>`;
+                    });
+                    html += `</select>`;
+                } else if (f.type === 'textarea') {
+                    html += `<textarea id="tool-input-${f.id}" rows="4" placeholder="${f.placeholder}" class="w-full px-4 py-2.5 bg-white border border-slate-200 text-sm rounded-xl focus:ring-2 focus:ring-brand-500 outline-none transition"></textarea>`;
+                }
+
+                html += `</div>`;
+                interfaceContainer.innerHTML += html;
+            });
+
+            interfaceContainer.innerHTML += `
+                <button onclick="runActiveTool()" class="w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white font-bold text-sm py-3 rounded-xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="cpu" class="w-4 h-4"></i> Generate Response
+                </button>
+            `;
+
+            document.getElementById('tool-result-container').classList.add('hidden');
+
+            // Side Utilities Links
+            const sideLinks = document.getElementById('sidebar-tools-links');
+            sideLinks.innerHTML = '';
+            AI_TOOLS.filter(t => t.id !== toolId).forEach(t => {
+                sideLinks.innerHTML += `
+                    <button onclick="openToolDirectly('${t.id}')" class="w-full text-left p-3 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-100 flex items-center gap-3">
+                        <div class="bg-violet-50 text-brand-600 p-1.5 rounded-lg">
+                            <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <span class="text-slate-800 text-xs font-bold">${t.title}</span>
+                    </button>
+                `;
+            });
+
+            navigateTo('tool-runner');
+            updateSEOMetadata('tool-runner', tool);
+            lucide.createIcons();
+        }
+
+        function runActiveTool() {
+            if (!activeTool) return;
+
+            const inputs = {};
+            activeTool.fields.forEach(f => {
+                const el = document.getElementById(`tool-input-${f.id}`);
+                if (el) inputs[f.id] = el.value;
+            });
+
+            const result = activeTool.generate(inputs);
+
+            const container = document.getElementById('tool-result-container');
+            const box = document.getElementById('tool-result-output');
+
+            box.textContent = result;
+            container.classList.remove('hidden');
+
+            document.getElementById('copy-btn-text').textContent = "Copy Result";
+            container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copyToolOutput() {
+            const text = document.getElementById('tool-result-output').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            document.getElementById('copy-btn-text').textContent = "Copied!";
+            showToast("Copied generation result to clipboard!", "check-circle");
+            setTimeout(() => {
+                document.getElementById('copy-btn-text').textContent = "Copy Result";
+            }, 2000);
+        }
+
+
+        // ==================== INTERACTIVE QUIZ CONTROLLERS ====================
+        function startQuiz(quizId) {
+            const qz = QUIZZES.find(q => q.id === quizId);
+            if (!qz) return;
+
+            activeQuiz = qz;
+            activeQuizStep = 0;
+            quizAnswers = [];
+
+            renderQuizQuestion();
+            navigateTo('quiz-runner');
+        }
+
+        function renderQuizQuestion() {
+            if (!activeQuiz) return;
+
+            const total = activeQuiz.questions.length;
+            const step = activeQuizStep;
+            const pct = ((step + 1) / total) * 100;
+
+            document.getElementById('quiz-progress-text').textContent = `Stage ${step + 1} of ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            const current = activeQuiz.questions[step];
+            document.getElementById('quiz-question-title').textContent = current.q;
+
+            const options = document.getElementById('quiz-options-container');
+            options.innerHTML = '';
+
+            current.options.forEach(opt => {
+                options.innerHTML += `
+                    <button onclick="handleQuizAnswer('${opt.score}')" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-violet-500 hover:bg-slate-50 transition font-medium text-slate-800 text-sm sm:text-base">
+                        ${opt.text}
+                    </button>
+                `;
+            });
+        }
+
+        function handleQuizAnswer(score) {
+            quizAnswers.push(score);
+            activeQuizStep++;
+
+            if (activeQuizStep < activeQuiz.questions.length) {
+                renderQuizQuestion();
+            } else {
+                calculateQuizResult();
+            }
+        }
+
+        function calculateQuizResult() {
+            if (!activeQuiz) return;
+
+            const freq = {};
+            let maxScore = quizAnswers[0];
+            let maxCount = 0;
+
+            quizAnswers.forEach(ans => {
+                freq[ans] = (freq[ans] || 0) + 1;
+                if (freq[ans] > maxCount) {
+                    maxCount = freq[ans];
+                    maxScore = ans;
+                }
+            });
+
+            const result = activeQuiz.results[maxScore] || Object.values(activeQuiz.results)[0];
+
+            document.getElementById('quiz-final-profile-name').textContent = result.name;
+            document.getElementById('quiz-final-desc').textContent = result.desc;
+
+            const matchPct = Math.floor(Math.random() * 20) + 80;
+            document.getElementById('quiz-final-score').textContent = `${matchPct}% Compatibility Match`;
+
+            navigateTo('quiz-results');
+        }
+
+        function shareQuizResults() {
+            const shareUrl = `${window.location.origin}/#quiz/${activeQuiz ? activeQuiz.id : 'result'}`;
+            const temp = document.createElement('textarea');
+            temp.value = `I evaluated my traits on Hosam Network and matched with: ${document.getElementById('quiz-final-profile-name').textContent}! Find your tech profile: ${shareUrl}`;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            showToast("Result URL copied to clipboard! Share on social media.", "share-2");
+        }
+
+
+        // ==================== BOOTSTRAP INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            initializePlatformData();
+
+            // Subtle fadeout loading animation to reveal page content safely
+            setTimeout(() => {
+                const loader = document.getElementById('bt-preloader');
+                loader.classList.add('preloader-hidden');
+                setTimeout(() => loader.remove(), 400);
+            }, 800);
+
+            navigateTo('home');
+        });
+    </script>
+</body>
+
+</html>
